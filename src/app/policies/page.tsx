@@ -1,4 +1,12 @@
 import Link from "next/link";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  title: "Terms & Policies",
+  description:
+    "e'eora terms and conditions, shipping and delivery, returns and refunds, damaged product support and privacy policy.",
+  path: "/policies",
+});
 
 const policySections = [
   {

@@ -12,8 +12,8 @@ import Image from "next/image";
 
 export default function AboutPage() {
   const [content, setContent] = useState<ContentItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [, setLoading] = useState(true);
+  const [, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchContent() {
@@ -46,21 +46,6 @@ export default function AboutPage() {
     fetchContent();
   }, []);
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen ">
-        <p className="text-gray-600 ">Loading about page content...</p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="flex items-center justify-center min-h-screen ">
-        <p className="text-red-600">Error: {error}</p>
-      </div>
-    );
-  }
 
   return (
     <div className="bg-[#fafafa] ">

@@ -347,7 +347,7 @@ export default function Navigation() {
     <>
       <nav className="fixed top-3 inset-x-3 sm:inset-x-6 z-50 animate-slide-down">
         <div className="glass max-w-7xl mx-auto rounded-full pl-6 pr-4 sm:pl-7 sm:pr-5 py-3 flex justify-between items-center">
-          {/* Logo — Agrandir Bold, no space */}
+          {/* Logo */}
           <Link
             href="/"
             className="text-2xl logo hover:opacity-80 transition-opacity duration-300 text-black "
@@ -449,7 +449,7 @@ export default function Navigation() {
               <Link
                 key={link.name}
                 href={link.href}
-                className="text-2xl font-agrandir font-bold text-gray-800  hover:text-black  transition-colors duration-300"
+                className="text-3xl font-light tracking-[-0.02em] text-gray-800 hover:text-black transition-colors duration-300"
                 onClick={toggleMobileMenu} // Close menu on link click
               >
                 {link.name}

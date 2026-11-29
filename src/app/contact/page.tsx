@@ -12,8 +12,8 @@ export default function ContactPage() {
   const nameRef = useRef<HTMLInputElement>(null);
 
   const [content, setContent] = useState<ContentItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [, setLoading] = useState(true);
+  const [, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchContent() {
@@ -79,21 +79,6 @@ export default function ContactPage() {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center h-screen bg-[#fafafa] ">
-        <p className="text-gray-500 ">Loading content...</p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="flex justify-center items-center h-screen bg-[#fafafa] ">
-        <p className="text-red-500">Error: {error}</p>
-      </div>
-    );
-  }
 
   return (
     <div className="bg-[#fafafa]  pt-32 pb-20">

@@ -22,7 +22,7 @@ type FragranceItem = {
 export default function HomePage() {
   const [content, setContent] = useState<ContentItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [, setError] = useState<string | null>(null);
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
 
   useEffect(() => {
@@ -30,7 +30,6 @@ export default function HomePage() {
       try {
         const res = await fetch("/api/admin/content");
         const data = await res.json();
-        console.log("API Response Data:", data);
         if (res.ok) {
           if (Array.isArray(data.content)) {
             setContent(
@@ -148,21 +147,6 @@ export default function HomePage() {
     };
   }, []);
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <p className="eyebrow">Loading…</p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <p className="text-red-600">Error: {error}</p>
-      </div>
-    );
-  }
 
   const philosophySource = getContent(
     content,

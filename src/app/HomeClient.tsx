@@ -173,7 +173,7 @@ export default function HomePage() {
 
   const heroCarouselImages = [
     heroBannerImage,
-    "https://res.cloudinary.com/djb0ekljm/image/upload/v1795974581/eeora-forever-closeup-880x705_cfcsem.png",
+    "https://res.cloudinary.com/djb0ekljm/image/upload/v1795977726/Gemini_Generated_Image_t5h2prt5h2prt5h2_gjalhf.jpg",
   ];
 
   return (

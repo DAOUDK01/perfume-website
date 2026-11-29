@@ -29,7 +29,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={brandFont.variable}>
+    <html
+      lang="en"
+      className={brandFont.variable}
+      suppressHydrationWarning
+    >
       <body className="bg-background text-foreground font-sans">
         <ClientProviders>
           <AppShell>{children}</AppShell>

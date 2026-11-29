@@ -495,51 +495,6 @@ export default function ProductPage({ params }: ProductPageProps) {
               </p>
             </div>
 
-            <div>
-              <h2 className="text-sm tracking-[0.16em] uppercase mb-4 font-medium text-gray-900 ">
-                Description
-              </h2>
-              <p className="text-gray-600  font-light leading-relaxed text-lg">
-                {fragrance.fullDescription}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-gray-200 bg-gray-50/60 p-6">
-              <h2 className="text-sm tracking-[0.16em] uppercase mb-4 font-medium text-gray-900">
-                Perfume Notes
-              </h2>
-
-              {fragrance.topNotes.length > 0 ||
-              fragrance.heartNotes.length > 0 ||
-              fragrance.baseNotes.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  {[
-                    { label: "Top", notes: fragrance.topNotes },
-                    { label: "Heart", notes: fragrance.heartNotes },
-                    { label: "Base", notes: fragrance.baseNotes },
-                  ].map((group) => (
-                    <div
-                      key={group.label}
-                      className="rounded-xl border border-gray-200 bg-white p-4"
-                    >
-                      <p className="text-xs uppercase tracking-[0.16em] text-gray-500 mb-3">
-                        {group.label} Notes
-                      </p>
-                      <p className="text-sm text-gray-700 font-light leading-relaxed">
-                        {group.notes.length > 0
-                          ? group.notes.join(" • ")
-                          : "Not specified"}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-sm text-gray-500 font-light">
-                  Perfume notes will be updated soon.
-                </p>
-              )}
-            </div>
-
             {/* QUANTITY */}
             <div className="flex items-center gap-6">
               <span className="text-sm uppercase tracking-widest text-gray-500 ">
@@ -611,6 +566,51 @@ export default function ProductPage({ params }: ProductPageProps) {
                 Added to cart successfully
               </div>
             )}
+
+            <div>
+              <h2 className="text-sm tracking-[0.16em] uppercase mb-4 font-medium text-gray-900 ">
+                Description
+              </h2>
+              <p className="text-gray-600  font-light leading-relaxed text-lg">
+                {fragrance.fullDescription}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-gray-200 bg-gray-50/60 p-6">
+              <h2 className="text-sm tracking-[0.16em] uppercase mb-4 font-medium text-gray-900">
+                Perfume Notes
+              </h2>
+
+              {fragrance.topNotes.length > 0 ||
+              fragrance.heartNotes.length > 0 ||
+              fragrance.baseNotes.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {[
+                    { label: "Top", notes: fragrance.topNotes },
+                    { label: "Heart", notes: fragrance.heartNotes },
+                    { label: "Base", notes: fragrance.baseNotes },
+                  ].map((group) => (
+                    <div
+                      key={group.label}
+                      className="rounded-xl border border-gray-200 bg-white p-4"
+                    >
+                      <p className="text-xs uppercase tracking-[0.16em] text-gray-500 mb-3">
+                        {group.label} Notes
+                      </p>
+                      <p className="text-sm text-gray-700 font-light leading-relaxed">
+                        {group.notes.length > 0
+                          ? group.notes.join(" • ")
+                          : "Not specified"}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-sm text-gray-500 font-light">
+                  Perfume notes will be updated soon.
+                </p>
+              )}
+            </div>
           </div>
         </ScrollReveal>
       </div>

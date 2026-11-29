@@ -2,6 +2,7 @@
 
 import Button from "@/components/Button";
 import ScrollReveal from "@/components/ScrollReveal";
+import BrandVideo from "@/components/BrandVideo";
 import Link from "next/link";
 import { Gem, Feather, Heart, Droplets, Leaf } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -90,28 +91,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
             <ScrollReveal>
-              <div className="sr-clip relative rounded-2xl overflow-hidden bg-soft group aspect-[4/5]">
-                <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500 z-10" />
-                <Image
-                  src={getContent(
-                    content,
-                    "Our Story",
-                    "Image",
-                    "image",
-                    "https://res.cloudinary.com/djb0ekljm/image/upload/v1773687539/Gemini_Generated_Image_cot9wkcot9wkcot9_ap78ug.png",
-                  )}
-                  alt={getContent(
-                    content,
-                    "Our Story",
-                    "Image Alt Text",
-                    "text",
-                    "Perfume bottles on a minimalist setting",
-                  )}
-                  fill
-                  objectFit="cover"
-                  className="sr-par object-cover"
-                />
-              </div>
+              <BrandVideo className="aspect-[4/5] rounded-2xl" />
             </ScrollReveal>
             <ScrollReveal delay={100}>
               <div className="pl-0 md:pl-10">

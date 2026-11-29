@@ -22,6 +22,9 @@ export const SITE_DESCRIPTION =
   "e'eora is a fragrance house from Pakistan making quiet, thoughtfully composed perfumes for men and women. Scents that settle softly on the skin. Shop e'eora perfumes and testers online.";
 export const DEFAULT_OG_IMAGE =
   "https://res.cloudinary.com/djb0ekljm/image/upload/c_fill,w_1200,h_630,q_auto,f_jpg/v1777143245/b1628cb8-edec-4b26-986d-b0ac5a39a394_cyxep3.png";
+/** Brand logo used for the favicon, Google's site icon and Organization schema. */
+export const BRAND_LOGO =
+  "https://res.cloudinary.com/djb0ekljm/image/upload/c_pad,b_white,w_512,h_512,f_png/v1795977016/e_eora_opeh6x.jpg";
 export const INSTAGRAM_URL = "https://www.instagram.com/eeora.pk/";
 export const CURRENCY = "PKR";
 

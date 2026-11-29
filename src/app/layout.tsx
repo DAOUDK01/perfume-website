@@ -10,6 +10,7 @@ import {
   SITE_DESCRIPTION,
   DEFAULT_OG_IMAGE,
   INSTAGRAM_URL,
+  BRAND_LOGO,
 } from "@/lib/site";
 
 // Light, clean humanist sans used for all text (headings + body).
@@ -76,7 +77,14 @@ const organizationJsonLd = {
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/icon`,
+      alternateName: ["eeora", "e'eora Perfumes"],
+      logo: {
+        "@type": "ImageObject",
+        url: BRAND_LOGO,
+        width: 512,
+        height: 512,
+      },
+      image: BRAND_LOGO,
       sameAs: [INSTAGRAM_URL],
     },
     {
@@ -84,6 +92,7 @@ const organizationJsonLd = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: SITE_NAME,
+      alternateName: ["eeora", "e'eora Perfumes"],
       publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en-PK",
     },

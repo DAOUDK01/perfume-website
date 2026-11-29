@@ -3,6 +3,7 @@
 import Button from "@/components/Button";
 import ScrollReveal from "@/components/ScrollReveal";
 import Link from "next/link";
+import CardLink from "@/components/CardLink";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ContentItem, getContent } from "@/types/content";
@@ -13,6 +14,7 @@ type FragranceItem = {
   tagline: string;
   price: number;
   image?: string;
+  images?: string[];
   stock?: number;
   manualOutOfStock?: boolean;
 };
@@ -148,15 +150,15 @@ export default function HomePage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#fafafa] ">
-        <p className="text-gray-600 ">Loading home page content...</p>
+      <div className="flex items-center justify-center min-h-screen">
+        <p className="eyebrow">Loading…</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#fafafa] ">
+      <div className="flex items-center justify-center min-h-screen">
         <p className="text-red-600">Error: {error}</p>
       </div>
     );
@@ -192,10 +194,10 @@ export default function HomePage() {
 
   return (
     <>
-      <div className="bg-[#fafafa] ">
+      <div>
         {/* Hero - Clean minimal design */}
         <section
-          className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 relative overflow-hidden bg-white pt-20 md:pt-24"
+          className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 relative overflow-hidden pt-20 md:pt-24"
           data-scroll-section="0"
         >
           <div className="absolute inset-0 bg-gradient-to-b from-gray-50/10 to-transparent  opacity-30 pointer-events-none" />
@@ -209,7 +211,7 @@ export default function HomePage() {
           />
 
           <ScrollReveal className="relative z-10 w-full max-w-7xl mx-auto">
-            <div className="relative overflow-hidden rounded-[2.25rem] border border-gray-200 bg-white shadow-[0_24px_80px_rgba(15,23,42,0.10)]">
+            <div className="glass clip-in relative overflow-hidden rounded-[2rem]">
               <div className="grid lg:grid-cols-[1.45fr_0.85fr] min-h-[70vh] lg:min-h-[78vh]">
                 <div className="relative order-2 lg:order-1 min-h-[28rem] lg:min-h-full">
                   {heroCarouselImages.map((src, index) => (
@@ -228,59 +230,65 @@ export default function HomePage() {
                   <div className="absolute inset-0 bg-gradient-to-tr from-black/30 via-black/8 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/35 to-transparent" />
 
-                  <div className="absolute bottom-5 left-5 z-20 flex items-center gap-2">
-                    {heroCarouselImages.map((_, index) => (
-                      <button
-                        key={`hero-dot-${index}`}
-                        type="button"
-                        aria-label={`Show hero image ${index + 1}`}
-                        onClick={() => setActiveHeroSlide(index)}
-                        className={`h-2 rounded-full transition-all duration-300 ${
-                          activeHeroSlide === index
-                            ? "w-7 bg-white"
-                            : "w-2 bg-white/60 hover:bg-white/80"
-                        }`}
-                      />
-                    ))}
+                  <div className="absolute bottom-5 left-5 z-20 flex items-center gap-3">
+                    <span className="text-[11px] tabular-nums uppercase tracking-[0.14em] text-white/90">
+                      {String(activeHeroSlide + 1).padStart(2, "0")} /{" "}
+                      {String(heroCarouselImages.length).padStart(2, "0")}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {heroCarouselImages.map((_, index) => (
+                        <button
+                          key={`hero-dot-${index}`}
+                          type="button"
+                          aria-label={`Show hero image ${index + 1}`}
+                          aria-current={activeHeroSlide === index}
+                          onClick={() => setActiveHeroSlide(index)}
+                          className="relative h-[3px] w-10 overflow-hidden rounded-full bg-white/35 hover:bg-white/55 transition-colors"
+                        >
+                          {activeHeroSlide === index ? (
+                            <span
+                              key={`progress-${activeHeroSlide}`}
+                              className="hero-progress absolute inset-0 rounded-full bg-white"
+                            />
+                          ) : null}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                <div className="order-1 lg:order-2 flex items-end lg:items-center bg-gradient-to-br from-white via-white to-gray-50 px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-14">
+                <div className="order-1 lg:order-2 flex items-end lg:items-center px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-14">
                   <div className="w-full max-w-xl">
-                    <span className="inline-block text-[10px] tracking-[0.35em] uppercase text-gray-500 font-medium mb-5">
+                    <span className="eyebrow inline-block mb-5 rise">
                       A Gentle Trace
                     </span>
 
                     <h1
-                      className="font-agrandir font-semibold tracking-tighter text-[clamp(3rem,7vw,6.5rem)] leading-[0.84] text-gray-950 mb-5 md:mb-6 animate-fade-in-up"
-                      style={{ letterSpacing: "-0.055em" }}
+                      className="logo text-[clamp(3.5rem,8vw,7.5rem)] leading-[0.9] text-foreground mb-5 md:mb-6 rise rise-1"
                       title="e'eora"
                     >
                       e'eora
                     </h1>
 
-                    <div className="space-y-4 animate-fade-in-up delay-100">
-                      <p className="text-lg sm:text-xl lg:text-2xl text-gray-700 font-light tracking-wide max-w-md">
+                    <div className="space-y-4 rise rise-2">
+                      <p className="text-[clamp(24px,2.4vw,34px)] leading-[1.1] tracking-[-0.02em] text-foreground font-light max-w-md">
                         Quiet, but unforgettable
                       </p>
-                      <p className="text-sm sm:text-base text-gray-500 font-light max-w-md leading-relaxed">
+                      <p className="text-sm sm:text-base text-muted font-light max-w-md leading-relaxed">
                         Thoughtfully composed fragrances that settle softly on
                         the skin, leaving an impression that stays, never
                         overwhelms.
                       </p>
                     </div>
 
-                    <div className="flex flex-row flex-nowrap items-center gap-2 sm:gap-4 mt-8 sm:mt-10 animate-fade-in-up delay-200">
+                    <div className="flex flex-row flex-nowrap items-center gap-2 sm:gap-4 mt-8 sm:mt-10 rise rise-3">
                       <Link href="/fragrances" className="inline-flex">
-                        <Button className="px-4 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-base font-medium bg-gray-900 hover:bg-black text-white shadow-md hover:shadow-lg rounded-full transition-all duration-300 whitespace-nowrap">
+                        <Button size="lg" className="max-sm:px-5">
                           Discover the Collection
                         </Button>
                       </Link>
                       <Link href="/policies" className="inline-flex">
-                        <Button
-                          variant="secondary"
-                          className="px-4 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-base border-2 border-gray-300 hover:border-gray-900 hover:bg-gray-100 text-gray-900 transition-all duration-300 transform hover:scale-105 rounded-full whitespace-nowrap"
-                        >
+                        <Button variant="secondary" size="lg" className="max-sm:px-5">
                           Our Policies
                         </Button>
                       </Link>
@@ -293,19 +301,19 @@ export default function HomePage() {
         </section>
 
         {/* Philosophy */}
-        <section className="py-20 sm:py-24 md:py-32 lg:py-40 bg-white  border-t border-gray-200  overflow-hidden">
+        <section className="py-20 sm:py-24 md:py-32 lg:py-40  border-t border-line  overflow-hidden">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
             <div className="absolute -top-8 left-8 h-36 w-36 rounded-full bg-gray-100/80 blur-3xl" />
             <div className="absolute bottom-0 right-8 h-44 w-44 rounded-full bg-gray-100/70 blur-3xl" />
 
             <ScrollReveal>
-              <div className="relative rounded-[1.75rem] border border-gray-200/80 bg-white/55 px-6 py-8 sm:px-10 sm:py-10 backdrop-blur-xl shadow-[0_20px_60px_rgba(15,23,42,0.05)] text-center overflow-hidden">
+              <div className="glass relative rounded-[1.75rem] px-6 py-8 sm:px-10 sm:py-10 text-center overflow-hidden">
                 <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.75),rgba(243,244,246,0.3))]" />
                 <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-90" />
                 <div className="absolute left-6 top-6 h-14 w-14 rounded-xl border border-white/70 bg-white/30 opacity-70" />
                 <div className="absolute right-8 bottom-6 h-10 w-10 rounded-xl border border-white/60 bg-white/20 opacity-60" />
 
-                <span className="relative z-10 inline-block text-[10px] tracking-[0.35em] text-gray-500  uppercase font-medium mb-5 sm:mb-6">
+                <span className="relative z-10 inline-block text-[10px] tracking-[0.16em] text-gray-500  uppercase font-medium mb-5 sm:mb-6">
                   {getContent(
                     content,
                     "Philosophy",
@@ -327,26 +335,26 @@ export default function HomePage() {
         </section>
 
         {/* Featured Story */}
-        <section className="py-20 sm:py-24 md:py-28 lg:py-32 bg-white  border-t border-gray-200  overflow-hidden">
+        <section className="py-20 sm:py-24 md:py-28 lg:py-32  border-t border-line  overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               <ScrollReveal className="lg:col-span-7 h-full">
-                <div className="relative h-full min-h-[340px] sm:min-h-[430px] lg:min-h-[520px] rounded-[2rem] border border-gray-200  overflow-hidden bg-gray-50  group shadow-[0_22px_70px_rgba(15,23,42,0.07)]">
+                <div className="sr-clip relative h-full min-h-[340px] sm:min-h-[430px] lg:min-h-[520px] rounded-[2rem] overflow-hidden bg-soft group shadow-[0_22px_70px_rgba(15,23,42,0.07)]">
                   <Image
                     src={featuredStoryImage}
                     alt="The personality behind e'eora"
                     fill
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    className="sr-par object-cover object-center"
                     sizes="(max-width: 1024px) 100vw, 58vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-tr from-black/18 via-transparent to-white/25" />
-                  <div className="absolute left-5 top-5 bg-white/80  backdrop-blur-md px-4 py-2 rounded-full border border-white/75">
-                    <span className="text-[10px] tracking-[0.25em] text-gray-700  uppercase font-medium">
+                  <div className="glass-chip absolute left-5 top-5 px-4 py-2 rounded-full">
+                    <span className="text-[10px] tracking-[0.16em] text-gray-700  uppercase font-medium">
                       Personality Edit
                     </span>
                   </div>
-                  <div className="absolute right-5 bottom-5 bg-white/78  backdrop-blur-md px-4 py-2 rounded-full border border-white/70">
-                    <span className="text-[10px] tracking-[0.25em] text-gray-700  uppercase font-medium">
+                  <div className="glass-chip absolute right-5 bottom-5 px-4 py-2 rounded-full">
+                    <span className="text-[10px] tracking-[0.16em] text-gray-700  uppercase font-medium">
                       Quiet Luxury
                     </span>
                   </div>
@@ -354,8 +362,8 @@ export default function HomePage() {
               </ScrollReveal>
 
               <ScrollReveal delay={120} className="lg:col-span-5 h-full">
-                <div className="h-full min-h-[340px] sm:min-h-[430px] lg:min-h-[520px] rounded-[1.75rem] border border-gray-200/80 bg-white/60  backdrop-blur-lg px-6 py-8 sm:px-8 sm:py-10 shadow-[0_18px_55px_rgba(15,23,42,0.05)] flex flex-col text-left">
-                  <span className="inline-block text-[10px] tracking-[0.35em] text-gray-500  uppercase font-medium mb-4">
+                <div className="h-full min-h-[340px] sm:min-h-[430px] lg:min-h-[520px] rounded-[1.75rem] glass px-6 py-8 sm:px-8 sm:py-10 flex flex-col text-left">
+                  <span className="inline-block text-[10px] tracking-[0.16em] text-gray-500  uppercase font-medium mb-4">
                     Featured Story
                   </span>
                   <h2 className="text-3xl sm:text-4xl font-serif font-light text-gray-900  leading-tight mb-5">
@@ -388,7 +396,7 @@ export default function HomePage() {
                         key={item.label}
                         className="grid grid-cols-[110px_1fr] gap-3 items-start"
                       >
-                        <span className="text-[11px] tracking-[0.25em] uppercase text-gray-500  font-medium pt-1 whitespace-nowrap">
+                        <span className="text-[11px] tracking-[0.16em] uppercase text-gray-500  font-medium pt-1 whitespace-nowrap">
                           {item.label}:
                         </span>
                         <p className="text-sm text-gray-600  font-light leading-relaxed">
@@ -423,7 +431,7 @@ export default function HomePage() {
             <div className="absolute -top-16 left-6 h-40 w-40 rounded-full bg-white/80 blur-3xl" />
             <div className="absolute bottom-10 right-0 h-56 w-56 rounded-full bg-gray-200/50 blur-3xl" />
 
-            <div className="relative overflow-hidden rounded-[2.5rem] border border-white/70 bg-white/85 backdrop-blur-xl shadow-[0_26px_90px_rgba(15,23,42,0.08)]">
+            <div className="glass relative overflow-hidden rounded-[2.5rem]">
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.95),rgba(249,250,251,0.9))]" />
               <div className="relative px-4 py-10 sm:px-6 sm:py-12 md:px-10 md:py-14 lg:px-12 lg:py-16">
                 <ScrollReveal className="mb-10 sm:mb-12 md:mb-14">
@@ -457,10 +465,7 @@ export default function HomePage() {
                         href="/fragrances"
                         className="hidden sm:inline-flex"
                       >
-                        <Button
-                          variant="secondary"
-                          className="px-5 py-3 rounded-full bg-gray-900 hover:bg-black text-white border border-gray-900 shadow-md hover:shadow-lg transition-all duration-300 whitespace-nowrap"
-                        >
+                        <Button variant="secondary">
                           View all
                         </Button>
                       </Link>
@@ -472,10 +477,7 @@ export default function HomePage() {
 
                 <ScrollReveal className="mt-8 sm:mt-10 md:mt-12 text-center">
                   <Link href="/fragrances" className="inline-flex sm:hidden">
-                    <Button
-                      variant="secondary"
-                      className="px-8 sm:px-12 py-4 text-lg rounded-full bg-gray-900 hover:bg-black text-white border border-gray-900 transition-all duration-300 transform hover:scale-105 shadow-sm hover:shadow-md"
-                    >
+                    <Button size="lg">
                       Explore Full Collection
                     </Button>
                   </Link>
@@ -486,7 +488,7 @@ export default function HomePage() {
         </section>
 
         {/* Craftsmanship */}
-        <section className="py-20 sm:py-24 md:py-32 lg:py-40 bg-white  border-t border-gray-200 ">
+        <section className="py-20 sm:py-24 md:py-32 lg:py-40  border-t border-line ">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-center">
               <ScrollReveal>
@@ -497,14 +499,14 @@ export default function HomePage() {
                       "Craftsmanship",
                       "Image",
                       "image",
-                      "https://res.cloudinary.com/djb0ekljm/image/upload/v1773665520/Gemini_Generated_Image_spf0k2spf0k2spf0_odmrkg.png",
+                      "https://res.cloudinary.com/djb0ekljm/image/upload/v1795958449/Elegant_Hand_Holding_Mint_Perfume_Bottle_pi8ujm.png",
                     )}
                     alt={getContent(
                       content,
                       "Craftsmanship",
                       "Image Alt Text",
                       "text",
-                      "Craftsmanship Image",
+                      "Hand holding a mint e'eora perfume bottle",
                     )}
                     fill
                     className="object-contain object-center relative z-10"
@@ -544,7 +546,7 @@ export default function HomePage() {
                   </p>
                   <Link
                     href="/about"
-                    className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-gray-800 hover:border-black hover:bg-gray-50 transition-all duration-300"
+                    className="btn-outline min-h-[40px] px-5 text-xs uppercase tracking-[0.12em]"
                   >
                     Learn about our process
                   </Link>
@@ -556,7 +558,7 @@ export default function HomePage() {
 
         {/* Stay Updated */}
         <section
-          className="relative py-20 sm:py-24 md:py-32 lg:py-40 border-t border-gray-200 overflow-hidden bg-gray-50"
+          className="relative py-20 sm:py-24 md:py-32 lg:py-40 border-t border-gray-200 overflow-hidden"
           data-scroll-section="3"
         >
           {/* Background overlays */}
@@ -611,7 +613,7 @@ export default function HomePage() {
                 variant="primary"
                 type="submit"
                 disabled={isSubmitting}
-                className="rounded-full px-6 sm:px-8 md:px-10 py-3 sm:py-4 bg-gray-900 hover:bg-black text-white    shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 transform hover:scale-105 whitespace-nowrap text-sm sm:text-base font-medium"
+                size="lg"
               >
                 {isSubmitting ? "Subscribing..." : "Subscribe"}
               </Button>
@@ -779,7 +781,7 @@ function FeaturedProductGrid({ fragrances }: { fragrances: FragranceItem[] }) {
   return (
     <div className="space-y-6 sm:space-y-8">
       {fragrances.length === 0 ? (
-        <div className="text-center py-14 sm:py-16 bg-white/80 backdrop-blur-sm rounded-[2rem] border border-gray-200 mx-4 sm:mx-0 shadow-[0_18px_55px_rgba(15,23,42,0.05)]">
+        <div className="glass text-center py-14 sm:py-16 rounded-[2rem] mx-4 sm:mx-0">
           <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 flex items-center justify-center shadow-inner">
             <div className="text-gray-600 text-2xl">🌸</div>
           </div>
@@ -797,7 +799,7 @@ function FeaturedProductGrid({ fragrances }: { fragrances: FragranceItem[] }) {
             {/* Navigation Arrows - Desktop */}
             <button
               onClick={prevSlide}
-              className="absolute left-1 sm:left-3 top-1/2 transform -translate-y-1/2 z-10 hidden md:flex h-11 w-11 items-center justify-center bg-white/95 backdrop-blur border border-gray-200 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-gray-300"
+              className="absolute left-1 sm:left-3 top-1/2 transform -translate-y-1/2 z-10 hidden md:flex h-11 w-11 items-center justify-center glass-chip rounded-full transition-transform duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground/30"
               disabled={totalSlides <= 1}
             >
               <svg
@@ -817,7 +819,7 @@ function FeaturedProductGrid({ fragrances }: { fragrances: FragranceItem[] }) {
 
             <button
               onClick={nextSlide}
-              className="absolute right-1 sm:right-3 top-1/2 transform -translate-y-1/2 z-10 hidden md:flex h-11 w-11 items-center justify-center bg-white/95 backdrop-blur border border-gray-200 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-gray-300"
+              className="absolute right-1 sm:right-3 top-1/2 transform -translate-y-1/2 z-10 hidden md:flex h-11 w-11 items-center justify-center glass-chip rounded-full transition-transform duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground/30"
               disabled={totalSlides <= 1}
             >
               <svg
@@ -873,14 +875,14 @@ function FeaturedProductGrid({ fragrances }: { fragrances: FragranceItem[] }) {
                             delay={index * 100}
                             className="group h-full w-full"
                           >
-                            <Link
+                            <CardLink
                               href={`/product/${fragrance.id}`}
                               className="block h-full w-full"
                             >
-                              <div className="bg-white rounded-[1.75rem] border border-gray-200 overflow-hidden hover:shadow-[0_20px_60px_rgba(15,23,42,0.12)] transition-all duration-300 group h-full flex flex-col min-h-[340px] sm:min-h-[380px] w-full">
-                                <div className="relative aspect-[5/6] bg-gray-50 overflow-hidden">
+                              <div className="tile group h-full flex flex-col w-full">
+                                <div className="relative aspect-[4/5] bg-soft overflow-hidden rounded-2xl">
                                   {isOutOfStock ? (
-                                    <div className="absolute left-3 top-3 z-10 rounded-full bg-black/80 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white shadow-lg">
+                                    <div className="absolute left-3 top-3 z-10 glass-chip rounded-xl px-2.5 py-1.5 text-[10px] uppercase tracking-[0.12em] text-foreground">
                                       Out of Stock
                                     </div>
                                   ) : null}
@@ -890,15 +892,28 @@ function FeaturedProductGrid({ fragrances }: { fragrances: FragranceItem[] }) {
                                       src={fragrance.image!}
                                       alt={fragrance.name}
                                       fill
-                                      style={{ objectFit: "cover" }}
-                                      className="group-hover:scale-105 transition-transform duration-700 ease-out"
+                                      className="tile-main object-cover"
                                       onError={() =>
                                         handleImageError(fragrance.id)
                                       }
                                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
                                     />
-                                  ) : (
-                                    <div className="w-full h-full flex flex-col items-center justify-center bg-[linear-gradient(180deg,#fafafa,#f3f4f6)] transition-all duration-500 p-6">
+                                  ) : null}
+                                  {isValidImageUrl(fragrance.image) &&
+                                  !imageErrors[fragrance.id] &&
+                                  isValidImageUrl(fragrance.images?.[1]) ? (
+                                    <Image
+                                      src={fragrance.images![1]}
+                                      alt=""
+                                      aria-hidden="true"
+                                      fill
+                                      className="tile-alt object-cover"
+                                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
+                                    />
+                                  ) : null}
+                                  {isValidImageUrl(fragrance.image) &&
+                                  !imageErrors[fragrance.id] ? null : (
+                                    <div className="w-full h-full flex flex-col items-center justify-center bg-soft p-6">
                                       <div className="text-3xl sm:text-4xl font-serif font-light text-gray-700 mb-3 group-hover:scale-110 transition-transform duration-300">
                                         {fragrance.name.charAt(0).toUpperCase()}
                                       </div>
@@ -913,43 +928,33 @@ function FeaturedProductGrid({ fragrances }: { fragrances: FragranceItem[] }) {
                                   )}
                                 </div>
 
-                                <div className="p-5 sm:p-6 space-y-4 flex-grow flex flex-col justify-between">
-                                  <div className="text-center space-y-2">
-                                    <h3 className="text-lg sm:text-xl font-serif font-medium text-gray-950 leading-tight">
+                                <div className="pt-4 flex-grow flex flex-col justify-between gap-3">
+                                  <div className="space-y-1">
+                                    <h3 className="text-[15px] font-normal leading-snug tracking-normal text-foreground mb-0">
                                       {fragrance.name}
                                     </h3>
-                                    <p className="text-sm text-gray-600 font-light line-clamp-2 min-h-[2.75rem] leading-relaxed">
+                                    <p className="text-sm text-muted font-light line-clamp-1 mb-0">
                                       {fragrance.tagline}
                                     </p>
                                   </div>
 
-                                  <div className="text-center">
-                                    <p className="text-sm font-semibold text-gray-900 mb-3">
-                                      Rs {fragrance.price.toFixed(2)}
+                                  <div className="flex items-center justify-between gap-3">
+                                    <p className="text-sm text-foreground mb-0">
+                                      Rs {fragrance.price.toLocaleString()}
                                     </p>
-                                    <div
-                                      className={`w-full h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${
+                                    <span
+                                      className={`text-[11px] uppercase tracking-[0.14em] ${
                                         isOutOfStock
-                                          ? "border-gray-200 bg-gray-100"
-                                          : "border-gray-900 bg-gray-900 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0"
+                                          ? "text-muted"
+                                          : "link-u text-foreground"
                                       }`}
                                     >
-                                      <span
-                                        className={`text-xs sm:text-sm font-medium tracking-wide ${
-                                          isOutOfStock
-                                            ? "text-gray-400"
-                                            : "text-white"
-                                        }`}
-                                      >
-                                        {isOutOfStock
-                                          ? "Out of Stock"
-                                          : "Shop Now"}
-                                      </span>
-                                    </div>
+                                      {isOutOfStock ? "Sold out" : "Shop now"}
+                                    </span>
                                   </div>
                                 </div>
                               </div>
-                            </Link>
+                            </CardLink>
                           </ScrollReveal>
                         );
                       })}

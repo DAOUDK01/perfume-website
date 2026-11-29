@@ -98,10 +98,10 @@ export default function ContactPage() {
   return (
     <div className="bg-[#fafafa]  pt-32 pb-20">
       {/* Page Header */}
-      <section className="relative py-20 mb-20 bg-white  border-b border-gray-100  overflow-hidden">
+      <section className="relative py-20 mb-20  border-b border-line  overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-gray-50 via-white to-white    opacity-60" />
         <ScrollReveal className="relative z-10 max-w-7xl mx-auto px-6 text-center">
-          <span className="text-xs tracking-[0.3em] uppercase text-gray-400 font-medium mb-4 block">
+          <span className="text-xs tracking-[0.16em] uppercase text-gray-400 font-medium mb-4 block">
             {getContent(content, "Header", "Subtitle", "text", "Contact Us")}
           </span>
           <h1 className="text-5xl md:text-7xl font-light tracking-tight mb-6 font-serif text-gray-900 ">
@@ -215,7 +215,8 @@ export default function ContactPage() {
 
                   <Button
                     variant="primary"
-                    className="w-full py-4 text-sm tracking-widest uppercase"
+                    size="lg"
+                    className="w-full"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? "Sending..." : "Send Message"}
@@ -367,8 +368,10 @@ export default function ContactPage() {
                             "Contact Info",
                             "Instagram Link",
                             "text",
-                            "#instagram",
+                            "https://www.instagram.com/eeora.pk/",
                           )}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="text-base font-light text-gray-900  hover:underline underline-offset-4 decoration-gray-300  transition-all"
                         >
                           {getContent(
@@ -379,24 +382,13 @@ export default function ContactPage() {
                             "Instagram",
                           )}
                         </a>
-                        <a
-                          href={getContent(
-                            content,
-                            "Contact Info",
-                            "Twitter Link",
-                            "text",
-                            "#twitter",
-                          )}
-                          className="text-base font-light text-gray-900  hover:underline underline-offset-4 decoration-gray-300  transition-all"
-                        >
-                          {getContent(
-                            content,
-                            "Contact Info",
-                            "Twitter Text",
-                            "text",
-                            "Twitter",
-                          )}
-                        </a>
+                        {/* No Facebook account yet - make this a link once it exists */}
+                        <span className="text-base font-light text-gray-400">
+                          Facebook{" "}
+                          <span className="text-[11px] uppercase tracking-[0.14em]">
+                            (coming soon)
+                          </span>
+                        </span>
                       </div>
                     </div>
                   </div>

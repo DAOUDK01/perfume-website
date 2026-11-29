@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback, Suspense, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
+import CardLink from "@/components/CardLink";
 import Image from "next/image";
 
 function useDebounce(value: string, delay: number) {
@@ -27,6 +27,7 @@ type FragranceItem = {
   tagline: string;
   price: number;
   image?: string;
+  images?: string[];
   category?: string;
   stock?: number;
   manualOutOfStock?: boolean;
@@ -177,10 +178,10 @@ export default function FragrancesPage() {
 
 function FragrancesLoading() {
   return (
-    <main className="min-h-screen w-full bg-[#fafafa] overflow-visible">
-      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 text-center px-6 border-b border-gray-100  overflow-hidden">
+    <main className="min-h-screen w-full overflow-visible">
+      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 text-center px-6 border-b border-line  overflow-hidden">
         <div className="relative z-10">
-          <span className="inline-block text-[10px] md:text-xs tracking-[0.35em] uppercase text-gray-400  font-medium animate-pulse">
+          <span className="inline-block text-[10px] md:text-xs tracking-[0.16em] uppercase text-gray-400  font-medium animate-pulse">
             Collection
           </span>
           <h1 className="mt-4 md:mt-6 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-serif font-light tracking-tight text-gray-900  animate-pulse">
@@ -375,12 +376,12 @@ function FragrancesContent() {
   const testerLimitReached = testerVariantCount >= TESTER_MAX_VARIANTS;
 
   return (
-    <main className="min-h-screen w-full bg-[#fafafa] overflow-visible">
+    <main className="min-h-screen w-full overflow-visible">
       {/* HERO */}
-      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 text-center px-6 border-b border-gray-100  overflow-hidden">
+      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 text-center px-6 border-b border-line  overflow-hidden">
         <div className="relative z-10">
           <span
-            className="inline-block text-[10px] md:text-xs tracking-[0.35em] uppercase text-gray-400  font-medium animate-fade-in-up opacity-0"
+            className="inline-block text-[10px] md:text-xs tracking-[0.16em] uppercase text-gray-400  font-medium animate-fade-in-up opacity-0"
             style={{ animationDelay: "0.2s", animationFillMode: "forwards" }}
           >
             Collection
@@ -416,7 +417,7 @@ function FragrancesContent() {
                 <div className="inline-flex w-full max-w-[320px] items-center gap-2 rounded-full bg-white/95 px-3 py-2 shadow-sm md:w-auto">
                   <label
                     htmlFor="fragrance-sort"
-                    className="text-[11px] uppercase tracking-[0.2em] text-gray-500 font-medium whitespace-nowrap"
+                    className="text-[11px] uppercase tracking-[0.16em] text-gray-500 font-medium whitespace-nowrap"
                   >
                     Sort
                   </label>
@@ -453,10 +454,10 @@ function FragrancesContent() {
                       <button
                         key={option.value}
                         onClick={() => setSelectedCategory(option.value)}
-                        className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-2 text-[11px] sm:px-4 sm:text-sm tracking-wide transition-all duration-300 ${
+                        className={`shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-[11px] sm:px-4 sm:text-sm tracking-wide transition-all duration-300 ${
                           isActive
-                            ? "border-gray-900 bg-gray-900 text-white"
-                            : "border-gray-200 bg-white text-gray-700 hover:border-gray-400"
+                            ? "chip-active"
+                            : "chip"
                         }`}
                       >
                         {option.label}
@@ -630,26 +631,36 @@ function FragranceCard({
     };
 
   return (
-    <article className="group flex h-full flex-col bg-white/90  backdrop-blur-sm rounded-2xl border border-gray-100  overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 hover:scale-[1.02]">
-      <Link
+    <article className="tile group flex h-full flex-col">
+      <CardLink
         href={`/product/${fragrance.id}`}
         className="flex flex-col flex-1 relative overflow-hidden"
       >
         {/* IMAGE */}
-        <div className="relative aspect-[5/6] w-full overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100  ">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-soft">
           {showImage ? (
             <>
               <Image
                 src={fragrance.image!}
                 alt={fragrance.name}
                 fill
-                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                className="tile-main object-cover"
                 onError={() => setImgError(true)}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
+              {isValidImageUrl(fragrance.images?.[1]) ? (
+                <Image
+                  src={fragrance.images![1]}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  className="tile-alt object-cover"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                />
+              ) : null}
             </>
           ) : (
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-200  bg-gradient-to-br from-gray-50 to-gray-100  ">
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-300 bg-soft">
               <div className="relative">
                 <span className="text-5xl md:text-6xl font-serif font-light transition-transform duration-300 group-hover:scale-105">
                   {fragrance.name.charAt(0)}
@@ -658,29 +669,29 @@ function FragranceCard({
             </div>
           )}
           {isOutOfStock ? (
-            <div className="absolute left-3 top-3 rounded-full bg-black/80 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white">
+            <div className="absolute left-3 top-3 glass-chip rounded-xl px-2.5 py-1.5 text-[10px] uppercase tracking-[0.12em] text-foreground">
               Out of Stock
             </div>
           ) : null}
         </div>
 
         {/* CONTENT */}
-        <div className="p-4 md:p-5 flex flex-1 flex-col text-center relative">
+        <div className="pt-4 flex flex-1 flex-col text-left relative">
           <div className="relative z-10 flex h-full flex-col">
-            <h3 className="text-lg md:text-xl font-serif font-semibold tracking-wide text-gray-900  transition-colors duration-300">
+            <h3 className="text-[15px] font-normal leading-snug tracking-normal text-foreground mb-0">
               {fragrance.name}
             </h3>
-            <p className="mt-3 text-sm text-gray-500  leading-relaxed line-clamp-2 font-light">
+            <p className="mt-1 mb-0 text-sm text-muted leading-relaxed line-clamp-2 font-light">
               {fragrance.tagline || "Eau de parfum"}
             </p>
             {showTesterOption ? (
-              <div className="mt-4 inline-flex w-full items-center justify-center gap-2">
+              <div className="mt-3 inline-flex w-full items-center justify-start gap-2">
                 <button
                   onClick={handleVariantChange("tester")}
-                  className={`rounded-full border px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                  className={`rounded-full px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] ${
                     selectedVariant === "tester"
-                      ? "border-black bg-black text-white"
-                      : "border-gray-300 bg-white text-gray-700 hover:border-gray-500"
+                      ? "chip-active"
+                      : "chip"
                   }`}
                 >
                   Tester
@@ -692,21 +703,21 @@ function FragranceCard({
                 Tester quantity: {TESTER_MIN_QTY} only
               </p>
             )}
-            <div className="mt-auto pt-4 flex flex-col items-center gap-3">
+            <div className="mt-auto pt-3 flex items-center justify-between gap-3">
               <div className="relative">
-                <span className="text-base font-semibold text-gray-900 ">
-                  Rs {fragrance.price}
+                <span className="text-sm font-normal text-foreground">
+                  Rs {Number(fragrance.price).toLocaleString()}
                 </span>
               </div>
               <button
                 onClick={handleAdd}
                 disabled={isAddDisabled}
-                className={`w-full max-w-[180px] py-2 px-4 text-[11px] sm:text-xs tracking-[0.12em] sm:tracking-[0.2em] uppercase rounded-full whitespace-nowrap transition-all duration-300 ${
+                className={`press shrink-0 h-9 px-4 text-[11px] tracking-[0.12em] uppercase rounded-full whitespace-nowrap ${
                   isAddDisabled
                     ? "bg-gray-200 text-gray-500 cursor-not-allowed"
                     : selectedInCart > 0
-                      ? "bg-black  text-white  shadow-lg"
-                      : "bg-white/90  backdrop-blur-sm text-black  border border-gray-200  hover:border-black  hover:bg-black  hover:text-white  shadow-sm"
+                      ? "chip-active"
+                      : "chip"
                 }`}
               >
                 {isOutOfStock
@@ -726,7 +737,7 @@ function FragranceCard({
             </div>
           </div>
         </div>
-      </Link>
+      </CardLink>
 
       {/* Enhanced Added Notification */}
       <div

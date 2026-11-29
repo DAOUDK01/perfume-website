@@ -10,7 +10,7 @@ export default function SettingsPage() {
 
   const [storeName, setStoreName] = useState("e'eora");
   const [supportEmail, setSupportEmail] = useState("support@example.com");
-  const [currency, setCurrency] = useState("Rs");
+  const [currency, setCurrency] = useState("PKR");
 
   useEffect(() => {
     async function load() {
@@ -23,7 +23,7 @@ export default function SettingsPage() {
         const s = data.settings || {};
         setStoreName(s.storeName || "e'eora");
         setSupportEmail(s.supportEmail || "support@example.com");
-        setCurrency(s.currency || "Rs");
+        setCurrency(s.currency || "PKR");
       } catch (e: any) {
         setError(e?.message || "Failed to load settings");
       } finally {
@@ -61,7 +61,7 @@ export default function SettingsPage() {
         <p className="text-gray-600 font-light mt-1">Configure your store details</p>
       </div>
 
-      <form className="bg-white border border-gray-200 rounded-2xl p-8 space-y-6" onSubmit={onSubmit}>
+      <form className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-8 space-y-6" onSubmit={onSubmit}>
         {loading ? <p className="text-sm text-gray-600">Loading…</p> : null}
         {error ? <p className="text-sm text-red-600">{error}</p> : null}
         {message ? <p className="text-sm text-green-600">{message}</p> : null}
@@ -87,14 +87,19 @@ export default function SettingsPage() {
           <label className="block text-sm font-medium text-gray-700 mb-2">Currency</label>
           <input
             value={currency}
-            onChange={(e) => setCurrency(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-black"
+            onChange={(e) => setCurrency(e.target.value.toUpperCase())}
+            maxLength={3}
+            placeholder="PKR"
+            className="w-full px-4 py-3 border border-gray-200 rounded-xl uppercase focus:ring-2 focus:ring-black"
           />
+          <p className="mt-2 text-xs text-gray-500">
+            3-letter ISO currency code, e.g. PKR or USD.
+          </p>
         </div>
 
         <button
           type="submit"
-          disabled={saving}
+          disabled={saving || loading}
           className="w-full bg-black text-white py-4 rounded-xl hover:bg-gray-800 transition-colors font-light text-lg disabled:opacity-60"
         >
           {saving ? "Saving…" : "Save settings"}

@@ -92,14 +92,14 @@ export default function JournalPage() {
     : articles.filter(article => article.category.toLowerCase() === selectedCategory);
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className=" min-h-screen">
       {/* Hero Section */}
       <section className="relative min-h-[70vh] flex items-center justify-center bg-gradient-to-b from-gray-50 to-white overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-100 via-transparent to-gray-50 opacity-50" />
         
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 text-center py-20">
           <div className="mb-8">
-            <span className="text-xs tracking-widest text-gray-500 font-agrandir uppercase">
+            <span className="logo text-xl text-gray-700">
               e'eora
             </span>
           </div>
@@ -117,7 +117,7 @@ export default function JournalPage() {
       </section>
 
       {/* Category Filter */}
-      <section className="border-b border-gray-200 py-6 bg-white sticky top-16 z-10">
+      <section className="border-b border-white/70 py-6 sticky top-[5.25rem] z-10 bg-white/45 backdrop-blur-2xl backdrop-saturate-150">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-center gap-3 flex-wrap">
             {categories.map((category) => (
@@ -138,7 +138,7 @@ export default function JournalPage() {
       </section>
 
       {/* Featured Article */}
-      <section className="py-16 sm:py-24 border-b border-gray-200">
+      <section className="py-16 sm:py-24 border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="mb-8">
             <span className="inline-block px-4 py-1 bg-black text-white text-xs tracking-widest font-light uppercase">
@@ -189,7 +189,7 @@ export default function JournalPage() {
       </section>
 
       {/* Articles Grid */}
-      <section className="py-20 sm:py-32 bg-white">
+      <section className="py-20 sm:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="mb-16 text-center">
             <h2 className="text-4xl sm:text-5xl font-serif font-light mb-6">
@@ -207,7 +207,7 @@ export default function JournalPage() {
       </section>
 
       {/* Newsletter Section */}
-      <section className="py-20 sm:py-32 bg-gradient-to-b from-gray-50 to-white border-t border-gray-200">
+      <section className="py-20 sm:py-32 border-t border-line">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
           <div className="mb-8">
             <div className="inline-block border border-gray-300 rounded-full px-6 py-2 mb-6">
@@ -264,7 +264,7 @@ function ArticleCard({ article, delay }: { article: Article; delay: number }) {
         
         {/* Category Badge */}
         <div className="absolute top-4 left-4">
-          <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-xs tracking-wider font-light uppercase rounded-full border border-gray-100 shadow-sm">
+          <span className="glass-chip px-3 py-1 text-xs tracking-wider font-light uppercase rounded-full">
             {article.category}
           </span>
         </div>

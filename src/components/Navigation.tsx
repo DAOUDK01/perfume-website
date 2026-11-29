@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import CardLink from "@/components/CardLink";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
@@ -344,19 +345,18 @@ export default function Navigation() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80  backdrop-blur-md border-b border-gray-100  transition-all duration-300 animate-slide-down">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <nav className="fixed top-3 inset-x-3 sm:inset-x-6 z-50 animate-slide-down">
+        <div className="glass max-w-7xl mx-auto rounded-full pl-6 pr-4 sm:pl-7 sm:pr-5 py-3 flex justify-between items-center">
           {/* Logo — Agrandir Bold, no space */}
           <Link
             href="/"
-            className="text-2xl font-agrandir font-semibold tracking-tighter hover:opacity-80 transition-opacity duration-300 text-black "
-            style={{ letterSpacing: "-0.04em" }}
+            className="text-2xl logo hover:opacity-80 transition-opacity duration-300 text-black "
           >
             e'eora
           </Link>
 
           {/* Navigation Links */}
-          <div className="hidden md:flex gap-10 items-center text-sm font-medium tracking-wide">
+          <div className="hidden md:flex gap-9 items-center text-[12px] font-normal uppercase tracking-[0.14em]">
             {[
               { name: "Home", href: "/" },
               { name: "Fragrances", href: "/fragrances" },
@@ -366,10 +366,10 @@ export default function Navigation() {
               <Link
                 key={link.name}
                 href={link.href}
-                className="relative py-1 text-gray-600  hover:text-black  transition-colors duration-300 group"
+                className="relative py-1 text-foreground/70 hover:text-foreground transition-colors duration-300 group"
               >
                 {link.name}
-                <span className="absolute bottom-0 left-0 w-0 h-px bg-black  transition-all duration-300 group-hover:w-full" />
+                <span className="absolute bottom-0 left-0 w-0 h-px bg-foreground transition-all duration-500 ease-brand group-hover:w-full" />
               </Link>
             ))}
           </div>
@@ -426,8 +426,8 @@ export default function Navigation() {
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div
-          className={`fixed inset-y-0 right-0 w-full max-w-xs bg-white/90  backdrop-blur-md z-[1000] flex flex-col shadow-lg transform transition-transform duration-300 ease-out ${
-            isMobileAnimating ? "translate-x-0" : "translate-x-full"
+          className={`fixed inset-y-3 right-3 w-[calc(100%-1.5rem)] max-w-xs glass-strong rounded-[2rem] z-[1000] flex flex-col overflow-hidden transform transition-transform duration-300 ease-out ${
+            isMobileAnimating ? "translate-x-0" : "translate-x-[calc(100%+1.5rem)]"
           } overflow-y-auto`} // Added overflow-y-auto for internal scrolling
         >
           <div className="flex justify-between items-center p-4">
@@ -460,7 +460,7 @@ export default function Navigation() {
           <div className="p-4 text-center border-t border-gray-200 ">
             <Link
               href="/"
-              className="text-2xl font-agrandir font-semibold tracking-tighter hover:opacity-80 transition-opacity duration-300 text-black "
+              className="text-2xl logo hover:opacity-80 transition-opacity duration-300 text-black "
               style={{ letterSpacing: "-0.04em" }}
               onClick={toggleMobileMenu}
             >
@@ -483,14 +483,14 @@ export default function Navigation() {
       {/* Cart Drawer */}
       {isCartOpen && (
         <aside
-          className={`fixed inset-y-0 right-0 w-full max-w-md bg-white/95  backdrop-blur-md z-[1002] border-l border-gray-200  shadow-2xl transform transition-transform duration-300 ease-out flex flex-col ${
-            isCartAnimating ? "translate-x-0" : "translate-x-full"
+          className={`fixed inset-y-3 right-3 w-[calc(100%-1.5rem)] max-w-md glass-strong rounded-[2rem] z-[1002] overflow-hidden transform transition-transform duration-300 ease-out flex flex-col ${
+            isCartAnimating ? "translate-x-0" : "translate-x-[calc(100%+1.5rem)]"
           }`}
           aria-label="Shopping cart"
         >
           <div className="px-5 py-4 border-b border-gray-200  flex items-center justify-between">
             <div>
-              <p className="text-[10px] tracking-[0.3em] uppercase text-gray-500  font-medium">
+              <p className="text-[10px] tracking-[0.16em] uppercase text-gray-500  font-medium">
                 Shopping Bag
               </p>
               <h3 className="text-lg font-serif font-light text-gray-900 ">
@@ -521,7 +521,7 @@ export default function Navigation() {
                 <Link
                   href="/fragrances"
                   onClick={closeCartDrawer}
-                  className="px-6 py-3 rounded-full bg-gray-900 text-white text-sm font-medium hover:bg-black transition-colors"
+                  className="btn"
                 >
                   Browse Fragrances
                 </Link>
@@ -633,7 +633,7 @@ export default function Navigation() {
             <div className="grid grid-cols-1 gap-3">
               <button
                 onClick={closeCartDrawer}
-                className="w-full py-3 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:border-black hover:text-black transition-colors"
+                className="btn-outline w-full"
               >
                 Keep Browsing
               </button>
@@ -651,7 +651,7 @@ export default function Navigation() {
               <Link
                 href="/checkout"
                 onClick={closeCartDrawer}
-                className="block w-full py-3 rounded-full bg-gray-900 text-white text-sm font-medium text-center hover:bg-black transition-colors"
+                className="btn w-full"
               >
                 Checkout
               </Link>
@@ -671,7 +671,7 @@ export default function Navigation() {
       {/* Search Modal */}
       {isSearchOpen && (
         <div className="fixed inset-0 z-[1001] flex items-center justify-center px-4 py-8">
-          <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl w-full max-w-lg border border-gray-200 overflow-hidden">
+          <div className="glass-strong rounded-[1.75rem] w-full max-w-lg overflow-hidden">
             <div className="px-6 py-5 border-b border-gray-200 flex items-center justify-between gap-4">
               <h3 className="text-lg font-serif font-light text-gray-900">
                 Search Fragrances
@@ -722,9 +722,9 @@ export default function Navigation() {
                   <ul className="divide-y divide-gray-100">
                     {searchResults.map((product) => (
                       <li key={product.id}>
-                        <Link
+                        <CardLink
                           href={`/product/${product.id}`}
-                          onClick={closeSearchModal}
+                          onNavigate={closeSearchModal}
                           className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition-colors"
                         >
                           <div className="relative h-12 w-12 rounded-lg border border-gray-200 bg-gray-50 overflow-hidden shrink-0">
@@ -755,7 +755,7 @@ export default function Navigation() {
                           <p className="text-xs font-semibold text-gray-800 shrink-0">
                             Rs {product.price.toFixed(2)}
                           </p>
-                        </Link>
+                        </CardLink>
                       </li>
                     ))}
                   </ul>
@@ -765,14 +765,14 @@ export default function Navigation() {
               <div className="grid grid-cols-2 gap-3">
                 <button
                   onClick={closeSearchModal}
-                  className="py-3 rounded-full border border-gray-300 text-gray-700 font-medium text-sm hover:border-gray-900 hover:text-black transition-colors duration-300"
+                  className="btn-outline"
                 >
                   Close
                 </button>
                 <Link
                   href={`/fragrances${searchQuery.trim() ? `?q=${encodeURIComponent(searchQuery)}` : ""}`}
                   onClick={closeSearchModal}
-                  className="py-3 rounded-full bg-gray-900 text-white font-medium text-sm hover:bg-black transition-colors duration-300 text-center"
+                  className="btn"
                 >
                   View All
                 </Link>

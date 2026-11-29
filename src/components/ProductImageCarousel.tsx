@@ -39,14 +39,14 @@ export default function ProductImageCarousel({
           <>
             <button
               onClick={prevSlide}
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/80 hover:bg-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 backdrop-blur-sm shadow-sm"
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 glass-chip rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
               aria-label="Previous image"
             >
               <ChevronLeft className="w-5 h-5 text-gray-900" />
             </button>
             <button
               onClick={nextSlide}
-              className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/80 hover:bg-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 backdrop-blur-sm shadow-sm"
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 glass-chip rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
               aria-label="Next image"
             >
               <ChevronRight className="w-5 h-5 text-gray-900" />

@@ -47,7 +47,7 @@ export default function AboutPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#fafafa] ">
+      <div className="flex items-center justify-center min-h-screen ">
         <p className="text-gray-600 ">Loading about page content...</p>
       </div>
     );
@@ -55,7 +55,7 @@ export default function AboutPage() {
 
   if (error) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#fafafa] ">
+      <div className="flex items-center justify-center min-h-screen ">
         <p className="text-red-600">Error: {error}</p>
       </div>
     );
@@ -64,13 +64,13 @@ export default function AboutPage() {
   return (
     <div className="bg-[#fafafa] ">
       {/* Hero Section */}
-      <section className="relative pt-40 pb-32 overflow-hidden bg-white  border-b border-gray-100 ">
+      <section className="relative pt-40 pb-32 overflow-hidden  border-b border-line ">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_var(--tw-gradient-stops))] from-gray-50 via-white to-white    opacity-60" />
         <ScrollReveal className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-          <span className="text-xs tracking-[0.3em] uppercase text-gray-400 font-medium mb-6 block">
+          <span className="text-xs tracking-[0.16em] uppercase text-gray-400 font-medium mb-6 block">
             {getContent(content, "Hero", "Subtitle", "text", "Since 2024")}
           </span>
-          <h1 className="text-5xl sm:text-7xl md:text-8xl font-agrandir font-bold text-gray-900  mb-8 tracking-tight leading-tight">
+          <h1 className="text-5xl sm:text-7xl md:text-8xl font-serif font-light text-gray-900 mb-8 tracking-[-0.035em] leading-[0.95]">
             {getContent(content, "Hero", "Title", "text", "Our Story")}
           </h1>
           <p className="text-xl md:text-2xl text-gray-500  font-light leading-relaxed max-w-2xl mx-auto">
@@ -86,11 +86,11 @@ export default function AboutPage() {
       </section>
 
       {/* Our Story Section */}
-      <section className="py-24 md:py-32 bg-white  border-b border-gray-100 ">
+      <section className="py-24 md:py-32  border-b border-line ">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
             <ScrollReveal>
-              <div className="relative rounded-2xl overflow-hidden shadow-sm border border-gray-100  bg-gray-50  group aspect-[4/5]">
+              <div className="sr-clip relative rounded-2xl overflow-hidden bg-soft group aspect-[4/5]">
                 <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500 z-10" />
                 <Image
                   src={getContent(
@@ -109,13 +109,13 @@ export default function AboutPage() {
                   )}
                   fill
                   objectFit="cover"
-                  className="transition-transform duration-1000 ease-out group-hover:scale-110"
+                  className="sr-par object-cover"
                 />
               </div>
             </ScrollReveal>
             <ScrollReveal delay={100}>
               <div className="pl-0 md:pl-10">
-                <span className="text-xs tracking-[0.3em] uppercase text-gray-400 font-medium mb-4 block">
+                <span className="text-xs tracking-[0.16em] uppercase text-gray-400 font-medium mb-4 block">
                   {getContent(
                     content,
                     "Our Story",
@@ -169,10 +169,10 @@ export default function AboutPage() {
       </section>
 
       {/* Values Section */}
-      <section className="py-32 bg-[#fafafa]  border-b border-gray-100 ">
+      <section className="py-32  border-b border-line ">
         <div className="max-w-7xl mx-auto px-6">
           <ScrollReveal className="text-center mb-20">
-            <span className="text-xs tracking-[0.3em] uppercase text-gray-400  font-medium mb-4 block">
+            <span className="text-xs tracking-[0.16em] uppercase text-gray-400  font-medium mb-4 block">
               {getContent(
                 content,
                 "Values",
@@ -264,12 +264,12 @@ export default function AboutPage() {
       </section>
 
       {/* Our Commitment Section */}
-      <section className="py-24 md:py-32 bg-white  border-b border-gray-100 ">
+      <section className="py-24 md:py-32  border-b border-line ">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
             <ScrollReveal className="order-2 md:order-1">
               <div className="pr-0 md:pr-10">
-                <span className="text-xs tracking-[0.3em] uppercase text-gray-400 font-medium mb-4 block">
+                <span className="text-xs tracking-[0.16em] uppercase text-gray-400 font-medium mb-4 block">
                   {getContent(
                     content,
                     "Commitment",
@@ -359,7 +359,7 @@ export default function AboutPage() {
               </div>
             </ScrollReveal>
             <ScrollReveal delay={100} className="order-1 md:order-2">
-              <div className="relative rounded-2xl overflow-hidden shadow-sm border border-gray-100  bg-gray-50  group aspect-[4/5]">
+              <div className="sr-clip relative rounded-2xl overflow-hidden bg-soft group aspect-[4/5]">
                 <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500 z-10" />
                 <Image
                   src={getContent(
@@ -378,7 +378,7 @@ export default function AboutPage() {
                   )}
                   fill
                   objectFit="cover"
-                  className="transition-transform duration-1000 ease-out group-hover:scale-110"
+                  className="sr-par object-cover"
                 />
               </div>
             </ScrollReveal>
@@ -409,10 +409,7 @@ export default function AboutPage() {
             )}
           </p>
           <Link href="/fragrances">
-            <Button
-              variant="primary"
-              className="bg-white text-black hover:bg-gray-200 border-white    "
-            >
+            <Button variant="light" size="lg">
               {getContent(
                 content,
                 "CTA",

@@ -50,10 +50,10 @@ const policySections = [
 
 export default function PoliciesPage() {
   return (
-    <main className="min-h-screen bg-[#fafafa] pt-28 pb-20">
+    <main className="min-h-screen pt-28 pb-20">
       <section className="max-w-5xl mx-auto px-6">
         <div className="text-center mb-12">
-          <span className="inline-block text-xs tracking-[0.3em] uppercase text-gray-500 font-medium mb-4">
+          <span className="inline-block text-xs tracking-[0.16em] uppercase text-gray-500 font-medium mb-4">
             Legal & Support
           </span>
           <h1 className="text-4xl md:text-5xl font-serif font-light text-gray-900 tracking-tight mb-4">
@@ -93,7 +93,7 @@ export default function PoliciesPage() {
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-full border border-gray-300 px-6 py-3 text-sm font-medium text-gray-900 hover:border-black hover:bg-gray-50 transition-all duration-300"
+            className="btn-outline"
           >
             Contact Support
           </Link>

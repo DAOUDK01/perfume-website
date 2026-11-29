@@ -159,7 +159,7 @@ export default function EditProduct({
         Back to Products
       </Link>
 
-      <div className="bg-white border border-gray-200 rounded-2xl p-8 max-w-3xl">
+      <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-8 max-w-3xl">
         <h1 className="text-3xl font-serif font-light mb-2">Edit Product</h1>
         <p className="text-gray-600 font-light mb-8">
           ID: <span className="font-mono text-gray-900">{id}</span>

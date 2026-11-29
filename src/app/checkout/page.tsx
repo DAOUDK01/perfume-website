@@ -194,13 +194,13 @@ export default function CheckoutPage() {
 
   if (loading)
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 ">
+      <div className="min-h-screen flex items-center justify-center ">
         <p className="text-gray-600 ">Loading checkout…</p>
       </div>
     );
 
   return (
-    <div className="min-h-screen bg-gray-50  pt-24 pb-32">
+    <div className="min-h-screen  pt-24 pb-32">
       <div className="max-w-6xl mx-auto px-4">
         <ScrollReveal>
           <h1 className="text-4xl md:text-5xl font-serif text-center mb-4 text-gray-900 ">
@@ -390,7 +390,8 @@ export default function CheckoutPage() {
             <Button
               type="submit"
               disabled={isSubmitting || !isValidTesterPackCheckout}
-              className="w-full mt-10 py-4 text-lg"
+              size="lg"
+              className="w-full mt-10"
             >
               {isSubmitting
                 ? "Processing…"

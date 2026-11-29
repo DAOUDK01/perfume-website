@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { Playfair_Display } from "next/font/google";
+import { Figtree } from "next/font/google";
 import "./globals.css";
 import AppShell from "./AppShell";
 import { ClientProviders } from "@/components/ClientProviders";
 
-const playfair = Playfair_Display({
+// Light, clean humanist sans used for all text (headings + body).
+const brandFont = Figtree({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
+  variable: "--font-brand",
 });
 
 export const metadata: Metadata = {
@@ -27,8 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={playfair.className}>
-      <body className="bg-white">
+    <html lang="en" className={brandFont.variable}>
+      <body className="bg-background text-foreground font-sans">
         <ClientProviders>
           <AppShell>{children}</AppShell>
         </ClientProviders>

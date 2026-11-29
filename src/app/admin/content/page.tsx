@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { Plus, Trash2, Pencil, Save, X } from "lucide-react";
-import Image from "next/image";
-import Button from "@/components/Button";
 import { ContentItem } from "@/types/content";
+
+/* eslint-disable @next/next/no-img-element -- admin previews accept arbitrary URLs */
 
 export default function AdminContentPage() {
   const [content, setContent] = useState<ContentItem[]>([]);
@@ -19,6 +19,20 @@ export default function AdminContentPage() {
     value: "",
   });
   const [isEditing, setIsEditing] = useState<string | null>(null);
+  const [previewFailed, setPreviewFailed] = useState(false);
+
+  useEffect(() => {
+    setPreviewFailed(false);
+  }, [formData.value]);
+
+  useEffect(() => {
+    if (!isModalOpen) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setIsModalOpen(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isModalOpen]);
 
   useEffect(() => {
     fetchContent();
@@ -106,7 +120,7 @@ export default function AdminContentPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
         <div>
           <h1 className="text-3xl font-serif font-light text-gray-900">
             Site Content
@@ -115,20 +129,25 @@ export default function AdminContentPage() {
             Manage images and text for various pages.
           </p>
         </div>
-        <Button
+        <button
+          type="button"
           onClick={openAddModal}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-black text-white rounded-xl hover:bg-gray-800 transition-colors"
+          className="self-start inline-flex items-center gap-2 px-6 py-3 bg-black text-white rounded-xl hover:bg-gray-800 transition-colors font-light"
         >
           <Plus className="w-4 h-4" />
           Add New
-        </Button>
+        </button>
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div
+          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+          onClick={() => setIsModalOpen(false)}
+        >
           <form
             onSubmit={handleSubmit}
-            className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm animate-in fade-in slide-in-from-top-4 max-w-xl w-full"
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white border border-gray-200 rounded-2xl p-6 shadow-xl max-w-xl w-full max-h-[90vh] overflow-y-auto"
           >
             <h2 className="text-lg font-medium mb-4">
               {isEditing ? "Edit Content" : "Add New Content"}
@@ -220,33 +239,38 @@ export default function AdminContentPage() {
                 />
               </div>
               {formData.type === "image" && formData.value && (
-                <div className="mt-2 h-32 w-full bg-gray-50 rounded-lg overflow-hidden border border-gray-200 flex items-center justify-center relative">
-                  <Image
-                    src={formData.value}
-                    alt="Preview"
-                    fill
-                    objectFit="contain"
-                    onError={(e) => (e.currentTarget.style.display = "none")}
-                  />
+                <div className="mt-2 h-32 w-full bg-gray-50 rounded-lg overflow-hidden border border-gray-200 flex items-center justify-center">
+                  {previewFailed ? (
+                    <span className="text-xs text-gray-500">
+                      Preview unavailable for this URL
+                    </span>
+                  ) : (
+                    <img
+                      src={formData.value}
+                      alt="Preview"
+                      className="max-h-full max-w-full object-contain"
+                      onError={() => setPreviewFailed(true)}
+                    />
+                  )}
                 </div>
               )}
             </div>
             <div className="flex justify-end gap-2 pt-6">
-              <Button
+              <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-xl transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-xl transition-colors"
               >
-                <X className="w-4 h-4 mr-2" />
+                <X className="w-4 h-4" />
                 Cancel
-              </Button>
-              <Button
+              </button>
+              <button
                 type="submit"
-                className="px-6 py-2 bg-black text-white rounded-xl hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-2 bg-black text-white rounded-xl hover:bg-gray-800 transition-colors"
               >
-                <Save className="w-4 h-4 mr-2" />
+                <Save className="w-4 h-4" />
                 {isEditing ? "Update" : "Save"}
-              </Button>
+              </button>
             </div>
           </form>
         </div>
@@ -259,7 +283,7 @@ export default function AdminContentPage() {
           </div>
         ) : content.length === 0 ? (
           <div className="p-8 text-center text-gray-500">
-            No content found. Click &quot;Add Content&quot; to start.
+            No content found. Click &quot;Add New&quot; to start.
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -291,12 +315,12 @@ export default function AdminContentPage() {
                   >
                     <td className="px-6 py-4 whitespace-nowrap">
                       {item.type === "image" ? (
-                        <div className="h-12 w-12 rounded-lg border border-gray-200 overflow-hidden bg-white relative">
-                          <Image
-                            src={item.value.replace(/"/g, "&quot;")}
-                            alt={item.label.replace(/"/g, "&quot;")}
-                            fill
-                            objectFit="cover"
+                        <div className="h-12 w-12 rounded-lg border border-gray-200 overflow-hidden bg-gray-50">
+                          <img
+                            src={item.value}
+                            alt={item.label}
+                            className="h-full w-full object-cover"
+                            loading="lazy"
                           />
                         </div>
                       ) : (
@@ -326,20 +350,24 @@ export default function AdminContentPage() {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       <div className="flex items-center justify-end gap-2">
-                        <Button
+                        <button
+                          type="button"
                           onClick={() => openEditModal(item)}
                           className="p-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
                           title="Edit"
+                          aria-label={`Edit ${item.label}`}
                         >
                           <Pencil className="w-4 h-4" />
-                        </Button>
-                        <Button
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => handleDelete(item._id)}
                           className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                           title="Delete"
+                          aria-label={`Delete ${item.label}`}
                         >
                           <Trash2 className="w-4 h-4" />
-                        </Button>
+                        </button>
                       </div>
                     </td>
                   </tr>

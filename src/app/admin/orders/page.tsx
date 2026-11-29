@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import StatusBadge from "../components/StatusBadge";
 
 function formatMoney(value: number, currency: string) {
   const code = (currency || "PKR").toUpperCase();
@@ -119,7 +120,13 @@ export default function OrdersPage() {
 
       <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
         <div className="p-6 border-b border-gray-200 space-y-4">
-          <div className="flex flex-col md:flex-row md:items-center gap-4">
+          <form
+            className="flex flex-col md:flex-row md:items-center gap-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              load();
+            }}
+          >
             <div className="flex-1 relative">
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
               <input
@@ -133,7 +140,7 @@ export default function OrdersPage() {
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="px-4 py-3 border border-gray-200 rounded-xl focus:outline-none"
+              className="px-4 py-3 border border-gray-200 rounded-xl bg-white capitalize focus:outline-none focus:ring-2 focus:ring-black"
             >
               <option value="">All Status</option>
               {STATUSES.map((s) => (
@@ -143,12 +150,12 @@ export default function OrdersPage() {
               ))}
             </select>
             <button
-              onClick={load}
+              type="submit"
               className="px-5 py-3 bg-gray-900 text-white rounded-xl hover:bg-black transition-colors"
             >
               Apply
             </button>
-          </div>
+          </form>
           {error ? <p className="text-sm text-red-600">{error}</p> : null}
         </div>
 
@@ -183,7 +190,9 @@ export default function OrdersPage() {
               ) : orders.length === 0 ? (
                 <tr>
                   <td className="px-6 py-8 text-sm text-gray-600" colSpan={5}>
-                    No orders yet.
+                    {q.trim() || status
+                      ? "No orders match your filters."
+                      : "No orders yet."}
                   </td>
                 </tr>
               ) : (
@@ -210,9 +219,7 @@ export default function OrdersPage() {
                       {formatMoney(Number(o.totalAmount || 0), currency)}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-3 py-1 bg-gray-100 text-xs rounded-full text-gray-800 font-medium">
-                        {o.status || "new"}
-                      </span>
+                      <StatusBadge status={o.status} />
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       <div className="inline-flex items-center gap-2">
@@ -227,7 +234,8 @@ export default function OrdersPage() {
                           onChange={(e) =>
                             onUpdateStatus(o._id, e.target.value)
                           }
-                          className="px-3 py-2 rounded-lg border border-gray-200 bg-white"
+                          aria-label="Change order status"
+                          className="px-3 py-2 rounded-lg border border-gray-200 bg-white capitalize focus:outline-none focus:ring-2 focus:ring-black"
                         >
                           {STATUSES.map((s) => (
                             <option key={s} value={s}>

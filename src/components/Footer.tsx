@@ -2,32 +2,32 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="bg-white  border-t border-gray-200 ">
+    <footer className="border-t border-white/70 bg-white/40 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
       <div className="max-w-6xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="space-y-6">
             <h3
-              className="text-3xl font-agrandir font-bold tracking-tighter text-black "
+              className="text-2xl logo hover:opacity-80 transition-opacity duration-300 text-black"
               style={{ letterSpacing: "-0.04em" }}
             >
               e'eora
             </h3>
-            <p className="text-sm text-gray-600  font-light leading-relaxed max-w-xs">
+            <p className="text-sm text-muted font-light leading-relaxed max-w-xs">
               Quiet luxury. Thoughtfully crafted fragrances that speak softly.
             </p>
           </div>
 
           {/* Shop */}
           <div>
-            <h4 className="font-serif font-light mb-6 text-sm uppercase tracking-wide text-gray-900 ">
+            <h4 className="eyebrow mb-6">
               Shop
             </h4>
-            <ul className="space-y-3 text-sm text-gray-600  font-light">
+            <ul className="hover-list space-y-3 text-sm text-gray-600  font-light">
               <li>
                 <Link
                   href="/fragrances"
-                  className="hover:text-black  hover:pl-2 transition-all duration-300 block"
+                  className="link-u text-foreground/80 hover:text-foreground"
                 >
                   All Fragrances
                 </Link>
@@ -35,7 +35,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/#featured-collection"
-                  className="hover:text-black  hover:pl-2 transition-all duration-300 block"
+                  className="link-u text-foreground/80 hover:text-foreground"
                 >
                   Collections
                 </Link>
@@ -43,7 +43,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/checkout#order-summary"
-                  className="hover:text-black  hover:pl-2 transition-all duration-300 block"
+                  className="link-u text-foreground/80 hover:text-foreground"
                 >
                   View Cart
                 </Link>
@@ -53,14 +53,14 @@ export default function Footer() {
 
           {/* About */}
           <div>
-            <h4 className="font-serif font-light mb-6 text-sm uppercase tracking-wide text-gray-900 ">
+            <h4 className="eyebrow mb-6">
               About
             </h4>
-            <ul className="space-y-3 text-sm text-gray-600  font-light">
+            <ul className="hover-list space-y-3 text-sm text-gray-600  font-light">
               <li>
                 <Link
                   href="/about"
-                  className="hover:text-black  hover:pl-2 transition-all duration-300 block"
+                  className="link-u text-foreground/80 hover:text-foreground"
                 >
                   Our Story
                 </Link>
@@ -68,7 +68,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="hover:text-black  hover:pl-2 transition-all duration-300 block"
+                  className="link-u text-foreground/80 hover:text-foreground"
                 >
                   Contact
                 </Link>
@@ -76,7 +76,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/policies"
-                  className="hover:text-black  hover:pl-2 transition-all duration-300 block"
+                  className="link-u text-foreground/80 hover:text-foreground"
                 >
                   Policies
                 </Link>
@@ -86,51 +86,40 @@ export default function Footer() {
 
           {/* Connect */}
           <div>
-            <h4 className="font-serif font-light mb-6 text-sm uppercase tracking-wide text-gray-900 ">
+            <h4 className="eyebrow mb-6">
               Connect
             </h4>
-            <ul className="space-y-3 text-sm text-gray-600  font-light">
+            <ul className="hover-list space-y-3 text-sm text-gray-600  font-light">
               <li>
                 <a
-                  href="https://www.instagram.com/eeora"
+                  href="https://www.instagram.com/eeora.pk/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-black  hover:pl-2 transition-all duration-300 block"
+                  className="link-u text-foreground/80 hover:text-foreground"
                 >
                   Instagram
                 </a>
               </li>
               <li>
-                <a
-                  href="https://www.facebook.com/eeora"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-black  hover:pl-2 transition-all duration-300 block"
-                >
-                  Facebook
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://twitter.com/eeora"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-black  hover:pl-2 transition-all duration-300 block"
-                >
-                  Twitter
-                </a>
+                {/* No Facebook account yet - make this a link once it exists */}
+                <span className="text-foreground/50">
+                  Facebook{" "}
+                  <span className="text-[11px] uppercase tracking-[0.14em]">
+                    (coming soon)
+                  </span>
+                </span>
               </li>
             </ul>
           </div>
         </div>
 
         {/* Divider */}
-        <div className="h-px bg-gray-200  my-8" />
+        <div className="h-px bg-line my-8" />
 
         {/* Bottom */}
         <div className="flex flex-col md:flex-row justify-between items-center text-xs text-gray-600  font-light">
           <p>
-            &copy; 2026 <span className="font-agrandir">e'eora</span>. All
+            &copy; 2026 <span className="logo">e'eora</span>. All
             rights reserved.
           </p>
           <div className="flex gap-6 mt-4 md:mt-0">

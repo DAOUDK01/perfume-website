@@ -13,6 +13,7 @@ import Image from "next/image";
 import { notFound, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, use } from "react";
 import Link from "next/link";
+import CardLink from "@/components/CardLink";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
@@ -295,7 +296,7 @@ export default function ProductPage({ params }: ProductPageProps) {
 
   if (loading) {
     return (
-      <div className="bg-white  min-h-screen flex items-center justify-center">
+      <div className="  min-h-screen flex items-center justify-center">
         <p className="text-gray-500 ">Loading…</p>
       </div>
     );
@@ -420,7 +421,7 @@ export default function ProductPage({ params }: ProductPageProps) {
   };
 
   return (
-    <div className="bg-white  min-h-screen">
+    <div className="  min-h-screen">
       {/* Breadcrumb */}
       <div className="border-b border-gray-200 ">
         <div className="max-w-7xl mx-auto px-6 py-4 text-sm text-gray-500  font-light">
@@ -460,7 +461,7 @@ export default function ProductPage({ params }: ProductPageProps) {
         <ScrollReveal delay={100}>
           <div className="space-y-10 animate-fade-in-up">
             <div>
-              <p className="text-xs tracking-[0.2em] text-gray-500  mb-4 uppercase">
+              <p className="text-xs tracking-[0.16em] text-gray-500  mb-4 uppercase">
                 EAU DE PARFUM
               </p>
               <h1 className="text-5xl md:text-6xl font-serif font-light mb-4 tracking-tight text-gray-900 ">
@@ -484,7 +485,7 @@ export default function ProductPage({ params }: ProductPageProps) {
                 Rs {fragrance.price}
               </p>
               <p
-                className={`mt-3 inline-flex rounded-full px-3 py-1 text-xs uppercase tracking-[0.2em] ${
+                className={`mt-3 inline-flex rounded-full px-3 py-1 text-xs uppercase tracking-[0.16em] ${
                   isOutOfStock
                     ? "bg-red-50 text-red-700"
                     : "bg-green-50 text-green-700"
@@ -495,7 +496,7 @@ export default function ProductPage({ params }: ProductPageProps) {
             </div>
 
             <div>
-              <h2 className="text-sm tracking-[0.2em] uppercase mb-4 font-medium text-gray-900 ">
+              <h2 className="text-sm tracking-[0.16em] uppercase mb-4 font-medium text-gray-900 ">
                 Description
               </h2>
               <p className="text-gray-600  font-light leading-relaxed text-lg">
@@ -504,7 +505,7 @@ export default function ProductPage({ params }: ProductPageProps) {
             </div>
 
             <div className="rounded-2xl border border-gray-200 bg-gray-50/60 p-6">
-              <h2 className="text-sm tracking-[0.2em] uppercase mb-4 font-medium text-gray-900">
+              <h2 className="text-sm tracking-[0.16em] uppercase mb-4 font-medium text-gray-900">
                 Perfume Notes
               </h2>
 
@@ -521,7 +522,7 @@ export default function ProductPage({ params }: ProductPageProps) {
                       key={group.label}
                       className="rounded-xl border border-gray-200 bg-white p-4"
                     >
-                      <p className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-3">
+                      <p className="text-xs uppercase tracking-[0.16em] text-gray-500 mb-3">
                         {group.label} Notes
                       </p>
                       <p className="text-sm text-gray-700 font-light leading-relaxed">
@@ -590,13 +591,13 @@ export default function ProductPage({ params }: ProductPageProps) {
                 <>
                   <button
                     onClick={handleAddToCart}
-                    className="flex-1 border border-black rounded-full py-4 px-8 uppercase text-sm tracking-widest hover:bg-black hover:text-white transition-all duration-500 ease-out"
+                    className="btn-outline btn-lg flex-1 uppercase tracking-[0.14em]"
                   >
                     Add to Cart
                   </button>
                   <button
                     onClick={handleBuyNow}
-                    className="flex-1 bg-black text-white rounded-full py-4 px-8 uppercase text-sm tracking-widest border border-black hover:bg-white hover:text-black transition-all duration-500 ease-out"
+                    className="btn btn-lg flex-1 uppercase tracking-[0.14em]"
                   >
                     Buy Now
                   </button>
@@ -615,13 +616,13 @@ export default function ProductPage({ params }: ProductPageProps) {
       </div>
 
       {/* REVIEWS */}
-      <section className="border-t border-gray-200 py-16 lg:py-20 bg-gray-50/50">
+      <section className="border-t border-line py-16 lg:py-20 bg-gray-50/50">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             <ScrollReveal>
               <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 space-y-5">
                 <div>
-                  <p className="text-xs tracking-[0.2em] uppercase mb-2 font-medium text-gray-500">
+                  <p className="text-xs tracking-[0.16em] uppercase mb-2 font-medium text-gray-500">
                     Your Rating
                   </p>
                   <h2 className="text-2xl font-serif font-light text-gray-900">
@@ -674,7 +675,7 @@ export default function ProductPage({ params }: ProductPageProps) {
                   <button
                     type="submit"
                     disabled={isSubmittingReview}
-                    className="rounded-full px-6 py-3 bg-gray-900 text-white text-sm font-medium hover:bg-black transition-colors disabled:opacity-60"
+                    className="btn"
                   >
                     {isSubmittingReview ? "Submitting..." : "Submit Review"}
                   </button>
@@ -692,7 +693,7 @@ export default function ProductPage({ params }: ProductPageProps) {
               <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                   <div>
-                    <p className="text-xs tracking-[0.2em] uppercase font-medium text-gray-500 mb-2">
+                    <p className="text-xs tracking-[0.16em] uppercase font-medium text-gray-500 mb-2">
                       User Reviews
                     </p>
                     <h3 className="text-2xl font-serif font-light text-gray-900">
@@ -759,11 +760,11 @@ export default function ProductPage({ params }: ProductPageProps) {
       </section>
 
       {relatedFragrances.length > 0 && (
-        <section className="border-t border-gray-200 py-16 lg:py-20">
+        <section className="border-t border-line py-16 lg:py-20">
           <div className="max-w-7xl mx-auto px-6">
             <ScrollReveal>
               <div className="mb-8">
-                <p className="text-xs tracking-[0.25em] uppercase text-gray-500 font-medium mb-3">
+                <p className="text-xs tracking-[0.16em] uppercase text-gray-500 font-medium mb-3">
                   Related Impressions
                 </p>
                 <h2 className="text-3xl md:text-4xl font-serif font-light text-gray-900">
@@ -776,7 +777,7 @@ export default function ProductPage({ params }: ProductPageProps) {
               <button
                 type="button"
                 onClick={() => scrollRelatedCarousel("prev")}
-                className="hidden md:flex absolute left-0 top-1/2 z-10 -translate-y-1/2 -translate-x-1/2 h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm text-gray-700 hover:text-black hover:border-black transition-colors"
+                className="hidden md:flex absolute left-0 top-1/2 z-10 -translate-y-1/2 -translate-x-1/2 h-11 w-11 items-center justify-center rounded-full glass-chip text-gray-700 hover:text-black transition-transform hover:scale-110"
                 aria-label="Scroll related impressions left"
               >
                 ‹
@@ -785,7 +786,7 @@ export default function ProductPage({ params }: ProductPageProps) {
               <button
                 type="button"
                 onClick={() => scrollRelatedCarousel("next")}
-                className="hidden md:flex absolute right-0 top-1/2 z-10 -translate-y-1/2 translate-x-1/2 h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm text-gray-700 hover:text-black hover:border-black transition-colors"
+                className="hidden md:flex absolute right-0 top-1/2 z-10 -translate-y-1/2 translate-x-1/2 h-11 w-11 items-center justify-center rounded-full glass-chip text-gray-700 hover:text-black transition-transform hover:scale-110"
                 aria-label="Scroll related impressions right"
               >
                 ›
@@ -798,7 +799,7 @@ export default function ProductPage({ params }: ProductPageProps) {
               >
                 {relatedFragrances.map((item, index) => (
                   <ScrollReveal key={item.id} delay={index * 90}>
-                    <Link
+                    <CardLink
                       href={`/product/${item.id}`}
                       data-related-card="true"
                       className="group block shrink-0 snap-start rounded-2xl border border-gray-200 bg-white overflow-hidden hover:shadow-lg transition-all duration-300 w-[260px] sm:w-[280px] lg:w-[300px]"
@@ -830,7 +831,7 @@ export default function ProductPage({ params }: ProductPageProps) {
                           Rs {item.price.toFixed(2)}
                         </p>
                       </div>
-                    </Link>
+                    </CardLink>
                   </ScrollReveal>
                 ))}
               </div>

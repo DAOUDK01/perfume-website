@@ -9,6 +9,13 @@ interface ScrollRevealProps {
   delay?: number;
 }
 
+const EASE = "cubic-bezier(.22, 1, .36, 1)";
+
+/**
+ * Reveals content as it scrolls into view: fades up from a soft blur
+ * (same motion as the hero headline). Once visible, transform and filter
+ * are cleared to `none` so the wrapper never traps fixed/sticky children.
+ */
 export default function ScrollReveal({
   children,
   className = "",
@@ -25,27 +32,27 @@ export default function ScrollReveal({
       setPrefersReducedMotion(e.matches);
     };
 
-    mediaQuery.addListener(handleChange);
-    return () => mediaQuery.removeListener(handleChange);
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
+  const style: React.CSSProperties = prefersReducedMotion
+    ? { opacity: 1 }
+    : isVisible
+      ? {
+          opacity: 1,
+          transform: "none",
+          filter: "none",
+          transition: `opacity 1s ${EASE} ${delay}ms, transform 1.1s ${EASE} ${delay}ms, filter 1s ${EASE} ${delay}ms`,
+        }
+      : {
+          opacity: 0,
+          transform: "translateY(28px)",
+          filter: "blur(6px)",
+        };
+
   return (
-    <div
-      ref={ref}
-      className={`transition-opacity duration-700 ${
-        isVisible ? "opacity-100" : "opacity-0"
-      } ${className}`}
-      style={
-        prefersReducedMotion
-          ? {
-              opacity: 1,
-              transitionDuration: "0ms",
-            }
-          : {
-              transitionDelay: `${delay}ms`,
-            }
-      }
-    >
+    <div ref={ref} className={className} style={style}>
       {children}
     </div>
   );

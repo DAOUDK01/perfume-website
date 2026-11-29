@@ -23,7 +23,7 @@ export default function Confirmation({
   secondaryAction = { label: "View Orders", href: "/" },
 }: ConfirmationProps) {
   return (
-    <div className="bg-white min-h-screen pt-32 pb-20">
+    <div className=" min-h-screen pt-32 pb-20">
       <div className="max-w-2xl mx-auto px-6 text-center">
         {/* Success Indicator - Simple circle */}
         <div className="flex justify-center mb-12">

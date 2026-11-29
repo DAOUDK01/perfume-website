@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, Trash2 } from "lucide-react";
 import { useEffect, useState, use } from "react";
 import { useRouter } from "next/navigation";
+import StatusBadge from "../../components/StatusBadge";
 
 function formatMoney(value: number, currency: string) {
   const code = (currency || "PKR").toUpperCase();
@@ -109,7 +110,7 @@ export default function OrderDetails({
         </button>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-2xl p-8">
+      <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-8">
         {loading ? (
           <p className="text-gray-600">Loading…</p>
         ) : error ? (
@@ -129,9 +130,10 @@ export default function OrderDetails({
                   #{String(order._id).slice(-6)} • {formatDate(order.createdAt)}
                 </p>
               </div>
-              <span className="px-4 py-2 bg-gray-100 rounded-full text-gray-900 font-medium">
-                {order.status || "new"}
-              </span>
+              <StatusBadge
+                status={order.status}
+                className="self-start md:self-auto px-4 py-2 text-sm"
+              />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -141,16 +143,16 @@ export default function OrderDetails({
                   {(order.items || []).map((it: any, idx: number) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between p-4 bg-gray-50 rounded-xl"
+                      className="flex items-center justify-between gap-4 p-4 bg-gray-50 rounded-xl"
                     >
-                      <div>
+                      <div className="min-w-0">
                         <p className="font-medium text-gray-900">{it.name}</p>
                         <p className="text-sm text-gray-600">
                           {it.quantity} ×{" "}
                           {formatMoney(Number(it.price || 0), currency)}
                         </p>
                       </div>
-                      <p className="font-medium text-gray-900">
+                      <p className="font-medium text-gray-900 whitespace-nowrap">
                         {formatMoney(
                           Number(it.price || 0) * Number(it.quantity || 0),
                           currency,
@@ -175,7 +177,9 @@ export default function OrderDetails({
                   <p className="font-medium text-gray-900">
                     {order.customerName}
                   </p>
-                  <p className="text-sm text-gray-600">{order.email}</p>
+                  <p className="text-sm text-gray-600 break-all">
+                    {order.email}
+                  </p>
                 </div>
                 <div>
                   <h3 className="text-sm font-medium text-gray-700 mb-2">

@@ -49,7 +49,7 @@ function AdminLoginForm() {
       <div className="max-w-md w-full bg-white rounded-3xl shadow-2xl border border-gray-200 p-10 space-y-8">
         <div className="text-center">
           <h1 className="text-4xl font-light text-gray-900 mb-4">
-            <span className="font-agrandir font-bold">e&apos;eora</span> Admin
+            <span className="logo">e&apos;eora</span> Admin
           </h1>
           <p className="text-gray-600 font-light">
             Sign in to manage your store

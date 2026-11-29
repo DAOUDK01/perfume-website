@@ -1,45 +1,26 @@
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary";
+  /** primary: dark pill · secondary: outline pill · light: off-white pill for dark backgrounds */
+  variant?: "primary" | "secondary" | "light";
+  size?: "md" | "lg";
   children: React.ReactNode;
 }
 
+const VARIANT_CLASS = {
+  primary: "btn",
+  secondary: "btn-outline",
+  light: "btn-light",
+} as const;
+
 export default function Button({
   variant = "primary",
+  size = "md",
   children,
   className = "",
   ...props
 }: ButtonProps) {
-  // Check if custom styling is provided
-  const hasCustomStyling =
-    className.includes("bg-") || className.includes("text-");
-  const hasRoundedStyling = className.includes("rounded");
-  const roundedClass = hasRoundedStyling ? "" : "rounded-full";
-
-  if (hasCustomStyling) {
-    // When custom styling is provided, just apply the base styles and custom className
-    return (
-      <button
-        className={`px-6 py-2 text-sm border transition-all duration-300 hover:shadow-md ${roundedClass} ${className}`}
-        {...props}
-      >
-        {children}
-      </button>
-    );
-  }
-
-  // Default button styling when no custom styling is provided
-  const baseStyles = `px-6 py-2 text-sm border transition-all duration-300 hover:shadow-md ${roundedClass}`;
-
-  const variants = {
-    primary:
-      "border-black  text-black  bg-transparent hover:bg-black hover:text-white  ",
-    secondary:
-      "border-black  text-black  bg-transparent hover:bg-black hover:text-white  ",
-  };
-
   return (
     <button
-      className={`${baseStyles} ${variants[variant]} ${className}`}
+      className={`${VARIANT_CLASS[variant]} ${size === "lg" ? "btn-lg" : ""} ${className}`}
       {...props}
     >
       {children}

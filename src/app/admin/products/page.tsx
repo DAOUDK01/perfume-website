@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import { Plus, Search, Trash2, Pencil } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 
 function formatMoney(value: number, currency: string) {
   const code = (currency || "PKR").toUpperCase();
@@ -19,18 +19,38 @@ function formatMoney(value: number, currency: string) {
 }
 
 export default function ProductsPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-gray-600">Loading…</p>}>
+      <ProductsList />
+    </Suspense>
+  );
+}
+
+function ProductsList() {
+  const searchParams = useSearchParams();
+  const urlQuery = searchParams.get("q") || "";
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(urlQuery);
   const [category, setCategory] = useState("");
   const [currency, setCurrency] = useState("PKR");
+  // Remember every category seen so the filter dropdown doesn't shrink
+  // to a single option once a category filter is applied.
+  const [categories, setCategories] = useState<string[]>([]);
   const queryEffectInitialized = useRef(false);
 
-  const categories = useMemo(() => {
-    const set = new Set<string>();
-    for (const p of products) if (p?.category) set.add(p.category);
-    return Array.from(set).sort();
+  // Sync with the header search box when it navigates to ?q=...
+  useEffect(() => {
+    setQ(urlQuery);
+  }, [urlQuery]);
+
+  useEffect(() => {
+    setCategories((current) => {
+      const set = new Set(current);
+      for (const p of products) if (p?.category) set.add(p.category);
+      return set.size === current.length ? current : Array.from(set).sort();
+    });
   }, [products]);
 
   async function load() {
@@ -158,7 +178,7 @@ export default function ProductsPage() {
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="px-4 py-3 border border-gray-200 rounded-xl focus:outline-none"
+              className="px-4 py-3 border border-gray-200 rounded-xl bg-white capitalize focus:outline-none focus:ring-2 focus:ring-black"
             >
               <option value="">All Categories</option>
               {categories.map((c) => (
@@ -208,7 +228,9 @@ export default function ProductsPage() {
               ) : products.length === 0 ? (
                 <tr>
                   <td className="px-6 py-8 text-sm text-gray-600" colSpan={5}>
-                    No products yet.
+                    {q.trim() || category
+                      ? "No products match your filters."
+                      : "No products yet."}
                   </td>
                 </tr>
               ) : (
@@ -216,14 +238,14 @@ export default function ProductsPage() {
                   <tr key={product.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
-                        <div className="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center mr-4 overflow-hidden relative">
+                        <div className="w-12 h-12 shrink-0 bg-gray-200 rounded-lg flex items-center justify-center mr-4 overflow-hidden">
                           {product.image ? (
-                            <Image
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
                               src={product.image}
                               alt=""
-                              fill
-                              className="object-cover"
-                              sizes="48px"
+                              className="w-full h-full object-cover"
+                              loading="lazy"
                             />
                           ) : (
                             <span className="text-sm font-medium text-gray-600">
@@ -303,7 +325,7 @@ export default function ProductsPage() {
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-3 py-1 bg-gray-100 text-xs rounded-full text-gray-800 font-medium">
+                      <span className="px-3 py-1 bg-gray-100 text-xs rounded-full text-gray-800 font-medium capitalize">
                         {product.category || "—"}
                       </span>
                     </td>

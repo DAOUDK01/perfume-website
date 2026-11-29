@@ -2,6 +2,7 @@
 import { BarChart3, Package, Users, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import StatusBadge from "./components/StatusBadge";
 
 function formatMoney(value: number, currency: string) {
   const code = (currency || "PKR").toUpperCase();
@@ -124,7 +125,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-8">
       {metrics?.newOrdersCount > 0 ? (
-        <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-amber-50 border border-amber-200 text-sm text-amber-900">
+        <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-amber-50 border border-amber-200 text-sm text-amber-900">
           <div>
             <span className="font-medium">
               {metrics.newOrdersCount} new order
@@ -142,7 +143,7 @@ export default function Dashboard() {
       ) : null}
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
         <div>
-          <h1 className="text-4xl font-serif font-light text-gray-900 mb-2">
+          <h1 className="text-3xl sm:text-4xl font-serif font-light text-gray-900 mb-2">
             Dashboard
           </h1>
           <p className="text-gray-600 font-light">
@@ -151,7 +152,7 @@ export default function Dashboard() {
         </div>
         <Link
           href="/admin/orders"
-          className="px-6 py-3 bg-black text-white rounded-xl hover:bg-gray-800 transition-colors"
+          className="self-start px-6 py-3 bg-black text-white rounded-xl hover:bg-gray-800 transition-colors"
         >
           View Orders
         </Link>
@@ -169,7 +170,7 @@ export default function Dashboard() {
           return (
             <div
               key={index}
-              className="group bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+              className="group bg-white border border-gray-200 rounded-2xl p-6 lg:p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
             >
               <div className="flex items-center justify-between">
                 <div className="p-3 bg-gradient-to-r from-gray-100 to-gray-200 rounded-xl group-hover:scale-110 transition-transform">
@@ -184,7 +185,7 @@ export default function Dashboard() {
                 )}
               </div>
               <div className="mt-6">
-                <p className="text-3xl font-serif font-light text-gray-900 mb-1">
+                <p className="text-2xl sm:text-3xl font-serif font-light text-gray-900 mb-1 break-words">
                   {stat.value}
                 </p>
                 <p className="text-sm text-gray-600 font-light">{stat.name}</p>
@@ -195,7 +196,7 @@ export default function Dashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 bg-white border border-gray-200 rounded-2xl p-8 flex flex-col lg:h-[560px]">
+        <div className="lg:col-span-2 bg-white border border-gray-200 rounded-2xl p-4 sm:p-8 flex flex-col lg:h-[560px]">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-serif font-light">Recent Orders</h2>
             <Link
@@ -216,16 +217,16 @@ export default function Dashboard() {
                   <Link
                     key={`${o?._id?.toString?.() || "order"}-${o?.createdAt || "na"}-${index}`}
                     href={`/admin/orders/${encodeURIComponent(o._id)}`}
-                    className="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
+                    className="flex items-center justify-between gap-3 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
                   >
-                    <div className="flex items-center space-x-4">
-                      <div className="w-12 h-12 bg-gradient-to-r from-gray-700 to-black rounded-xl flex items-center justify-center">
+                    <div className="flex items-center gap-4 min-w-0">
+                      <div className="w-12 h-12 shrink-0 bg-gradient-to-r from-gray-700 to-black rounded-xl flex items-center justify-center">
                         <span className="text-white font-medium">
                           #{String(o._id).slice(-4)}
                         </span>
                       </div>
-                      <div>
-                        <p className="font-medium text-gray-900">
+                      <div className="min-w-0">
+                        <p className="font-medium text-gray-900 truncate">
                           {o.customerName}
                         </p>
                         <p className="text-sm text-gray-600">
@@ -234,16 +235,14 @@ export default function Dashboard() {
                         </p>
                       </div>
                     </div>
-                    <span className="px-3 py-1 bg-gray-100 text-gray-800 text-xs rounded-full font-medium">
-                      {o.status || "new"}
-                    </span>
+                    <StatusBadge status={o.status} className="shrink-0" />
                   </Link>
                 ))}
               </div>
             )}
           </div>
         </div>
-        <div className="bg-white border border-gray-200 rounded-2xl p-8">
+        <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-8 self-start w-full">
           <h2 className="text-2xl font-serif font-light mb-6">Quick Actions</h2>
           <div className="space-y-3">
             <Link
